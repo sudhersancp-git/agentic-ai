@@ -1,0 +1,46 @@
+[project]
+name = "medical-advisor"
+version = "0.1.0"
+description = "Medical advice assistant showcasing LangChain, LangGraph, MCP, RAG, guardrails, HITL, evals and observability"
+readme = "README.md"
+authors = [
+    { name = "Sudhersan", email = "sudhersancp@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "langchain>=1.5.2",
+    "langchain-anthropic>=1.9.0",
+    "langchain-community>=0.4.2",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-text-splitters>=1.2.0",
+    "langgraph>=1.2.25",
+    "langsmith>=0.16.9",
+    "mcp>=1.30.0",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "scikit-learn>=1.9.1",
+]
+
+[project.scripts]
+medical-advisor = "medical_advisor.cli:main"
+medical-advisor-mcp = "medical_advisor.mcp_server:main"
+medical-advisor-eval = "medical_advisor.evals.run:main"
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
